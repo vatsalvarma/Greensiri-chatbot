@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenSiri - Advanced UI</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            /* Pastel background colors representing light theme with subtle hues */
+            --bg-gradient: linear-gradient(135deg, #fdfbfb 0%, #f1f5f9 25%, #ecfdf5 50%, #fdf4ff 100%);
+            --glass-panel: rgba(255, 255, 255, 0.45);
+            --glass-border: rgba(255, 255, 255, 0.6);
+            --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.05);
+
+            /* UI Colors */
+            --text-main: #1f2937;
+            --text-muted: #9ca3af;
+            --green-primary: #10b981;
+            --green-dark: #065f46;
+            --green-glow: #34d399;
+            --pink-accent: #f472b6;
+
+            /* Input Area */
+            --input-bg: #ffffff;
+
+            --transition-smooth: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            background-size: 200% 200%;
+            animation: bgMove 15s ease infinite;
+            color: var(--text-main);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            padding: 1.5rem;
+        }
+
+        @keyframes bgMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* App Container (The large glass window) */
+        .app-window {
+            width: 100%;
+            height: 100%;
+            max-width: 1400px;
+            background: var(--glass-panel);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            box-shadow: var(--glass-shadow);
+            position: relative;
+            display: flex;
+            overflow: hidden;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 60px;
+            margin: 1rem;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1.5rem 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+            z-index: 10;
+        }
+
+        .sidebar-logo {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #e2e8f0, #cbd5e1);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 700;
+            color: #64748b;
+            margin-bottom: auto;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .sidebar-logo::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            border: 2px solid #e2e8f0;
+            border-top-color: transparent;
+            border-left-color: transparent;
+            transform: rotate(-45deg);
+        }
+
+        .side-icons {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .side-icon {
+            color: #64748b;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            width: 36px;
+            height: 36px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            background: transparent;
+        }
+
+        /* Active icon gets a glowing background */
+        .side-icon.active {
+            background: linear-gradient(135deg, #ecfccb, #d1fae5);
+            color: var(--green-dark);
+            box-shadow: 0 2px 10px rgba(16, 185, 129, 0.2);
+        }
+
+        .side-icon:hover {
+            color: var(--text-main);
+            transform: scale(1.1);
+        }
+
+        .side-bottom {
+            margin-top: auto;
+        }
+
+        /* Main Content Area */
+        .main-content {
+            flex: 1;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            z-index: 5;
+        }
+
+        /* Top Right Button */
+        .top-right-actions {
+            position: absolute;
+            top: 1.5rem;
+            right: 2rem;
+        }
+
+        .btn-wallet {
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            padding: 0.6rem 1.2rem;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text-main);
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition-smooth);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-wallet:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.06);
+        }
+
+        /* Hero Text */
+        .hero-text {
+            text-align: center;
+            font-size: 2.2rem;
+            font-weight: 600;
+            line-height: 1.3;
+            margin-bottom: 2rem;
+            color: #ccc; /* fallback */
+            background: linear-gradient(to right, #9ca3af, #6b7280);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            z-index: 5;
+            transition: opacity 0.5s ease;
+        }
+
+        .hero-text.hidden {
+            display: none;
+        }
+
+        .hero-text span.highlight {
+            color: var(--text-main);
+            -webkit-text-fill-color: var(--text-main);
+            font-weight: 700;
+        }
+
+        /* Background Grid purely for aesthetics */
+        .bg-grid {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80vw;
+            height: 80vh;
+            background-size: 40px 40px;
+            background-image:
+                linear-gradient(to right, rgba(0,0,0,0.02) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0,0,0,0.02) 1px, transparent 1px);
+            mask-image: radial-gradient(circle, black 30%, transparent 70%);
+            -webkit-mask-image: radial-gradient(circle, black 30%, transparent 70%);
+            z-index: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+        }
+
+        /* Complex 3D Green Glass Orb */
+        .orb-wrapper {
+            position: relative;
+            width: 280px;
+            height: 280px;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 5;
+            transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .orb-wrapper.chat-mode {
+            width: 100px;
+            height: 100px;
+            margin-top: 0;
+            margin-bottom: 1rem;
+            transform: scale(0.6);
+        }
+
+        .orb {
+            width: 240px;
+            height: 240px;
+            border-radius: 50%;
+            position: relative;
+            /* Base glass layer */
+            background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0) 40%);
+            /* Complex shadows to create 3D bevel and colored rim */
+            box-shadow:
+                inset 10px 10px 30px rgba(255,255,255,0.7), /* Top left white reflection */
+                inset -15px -10px 40px rgba(52, 211, 153, 0.6), /* Bottom right green rim */
+                inset -2px -25px 40px rgba(4, 120, 87, 0.4), /* Deep bottom shadow */
+                inset 20px -20px 40px rgba(244, 114, 182, 0.2), /* Slight pink/purple refraction from pastel bg */
+                0 20px 40px rgba(16, 185, 129, 0.15); /* Drop shadow */
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.5);
+            animation: float 6s ease-in-out infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.5s ease;
+        }
+
+        .orb-wrapper.chat-mode .orb {
+            width: 100px;
+            height: 100px;
+            box-shadow:
+                inset 5px 5px 15px rgba(255,255,255,0.7),
+                inset -8px -5px 20px rgba(52, 211, 153, 0.6),
+                inset -1px -12px 20px rgba(4, 120, 87, 0.4);
+        }
+
+        /* High contrast light reflection spot */
+        .orb::after {
+            content: '';
+            position: absolute;
+            top: 8%;
+            left: 12%;
+            width: 35%;
+            height: 20%;
+            background: radial-gradient(ellipse at top left, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0) 60%);
+            border-radius: 50%;
+            transform: rotate(-45deg);
+            pointer-events: none;
+        }
+
+        /* Inner colorful core that shifts */
+        .orb-core {
+            position: absolute;
+            width: 70%;
+            height: 70%;
+            border-radius: 50%;
+            background: radial-gradient(circle at center, rgba(110, 231, 183, 0.5) 0%, rgba(16, 185, 129, 0) 70%);
+            filter: blur(10px);
+            animation: coreShift 8s infinite alternate;
+        }
+
+        .orb i.fa-microphone {
+            color: rgba(255,255,255,0.8);
+            font-size: 2rem;
+            z-index: 2;
+            text-shadow: 0 0 10px rgba(255,255,255,0.5);
+        }
+
+        .orb-wrapper.chat-mode .orb i {
+            font-size: 1.2rem;
+        }
+
+        /* Floor Reflection */
+        .orb-reflection {
+            position: absolute;
+            bottom: -60px;
+            width: 200px;
+            height: 80px;
+            border-radius: 50%;
+            background: radial-gradient(ellipse at center, rgba(52, 211, 153, 0.2) 0%, rgba(255,255,255,0) 60%);
+            transform: scaleY(0.4);
+            filter: blur(8px);
+            animation: floatReflect 6s ease-in-out infinite;
+        }
+
+        .orb-wrapper.chat-mode .orb-reflection {
+            display: none;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes floatReflect {
+            0%, 100% { opacity: 0.8; transform: scaleY(0.4) scaleX(1); }
+            50% { opacity: 0.4; transform: scaleY(0.4) scaleX(1.1); }
+        }
+
+        @keyframes coreShift {
+            0% { transform: translate(-10%, -10%); }
+            50% { transform: translate(10%, 10%); background: radial-gradient(circle at center, rgba(52, 211, 153, 0.6) 0%, rgba(16, 185, 129, 0) 70%); }
+            100% { transform: translate(0, -15%); background: radial-gradient(circle at center, rgba(16, 185, 129, 0.6) 0%, rgba(4, 120, 87, 0) 70%); }
+        }
+
+        /* Thinking animation for orb */
+        .orb.thinking .orb-core {
+            animation: thinkPulse 1.5s infinite;
+            background: radial-gradient(circle at center, rgba(239, 68, 68, 0.6) 0%, rgba(0, 0, 0, 0) 70%); /* Reddish when thinking/listening */
+        }
+
+        @keyframes thinkPulse {
+            0% { transform: scale(0.8); filter: blur(5px); }
+            50% { transform: scale(1.2); filter: blur(15px); }
+            100% { transform: scale(0.8); filter: blur(5px); }
+        }
+
+        /* Pill Navigation (Market Update, etc.) */
+        .prompt-pills {
+            display: flex;
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            z-index: 5;
+            transition: opacity 0.5s ease;
+        }
+
+        .prompt-pills.hidden {
+            display: none;
+        }
+
+        .pill {
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: #4b5563;
+            cursor: pointer;
+            backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: var(--transition-smooth);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        .pill:hover {
+            background: rgba(255, 255, 255, 0.95);
+            transform: translateY(-1px);
+            color: var(--text-main);
+        }
+
+        .pill-icon {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .pill.more-btn {
+            background: rgba(255, 255, 255, 0.5);
+            padding: 0.5rem 0.8rem;
+        }
+
+        /* Chat Input Container */
+        .input-container {
+            width: 100%;
+            max-width: 650px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* The glowing background for the input */
+        .input-glow-wrapper {
+            background: linear-gradient(90deg, #fef08a, #a7f3d0, #bfdbfe, #fbcfe8);
+            border-radius: 24px;
+            padding: 2px; /* Border thickness */
+            box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+            transition: var(--transition-smooth);
+        }
+
+        .input-glow-wrapper:focus-within {
+            box-shadow: 0 15px 45px rgba(16, 185, 129, 0.15);
+        }
+
+        .input-box {
+            background: rgba(255,255,255,0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 22px;
+            padding: 1rem 1rem 0.5rem 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        textarea {
+            width: 100%;
+            border: none;
+            background: transparent;
+            resize: none;
+            font-size: 1.05rem;
+            color: var(--text-main);
+            outline: none;
+            min-height: 44px;
+            max-height: 150px;
+        }
+
+        textarea::placeholder {
+            color: #d1d5db;
+        }
+
+        .input-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .actions-group {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .action-pill {
+            background: var(--hover-bg, #f3f4f6);
+            border: none;
+            padding: 0.4rem 0.8rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #4b5563;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: var(--transition-smooth);
+        }
+
+        .action-pill:hover {
+            background: #e5e7eb;
+            color: var(--text-main);
+        }
+
+        .btn-voice {
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid #e5e7eb;
+            color: var(--text-main);
+        }
+
+        .btn-voice.listening {
+            background: #fecaca;
+            color: #ef4444;
+            border-color: #fca5a5;
+            animation: pulse-red 1.5s infinite;
+        }
+
+        .btn-send {
+            background: var(--green-primary);
+            color: white;
+            padding: 0.4rem 1.2rem;
+            border-radius: 12px;
+            border: none;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            display: none; /* hidden until text */
+        }
+
+        .btn-send:hover {
+            background: var(--green-dark);
+            transform: scale(1.05);
+        }
+
+        /* Chat History Overview */
+        .chat-history {
+            width: 100%;
+            max-width: 800px;
+            flex: 1;
+            overflow-y: auto;
+            display: none;
+            flex-direction: column;
+            gap: 1.5rem;
+            padding: 1rem 0 2rem 0;
+            scrollbar-width: none;
+            z-index: 4;
+        }
+
+        .chat-history::-webkit-scrollbar {
+            display: none;
+        }
+
+        .message {
+            display: flex;
+            gap: 1rem;
+            max-width: 85%;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: message-appear 0.5s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+        }
+
+        @keyframes message-appear {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .message.user-message {
+            align-self: flex-end;
+            flex-direction: row-reverse;
+        }
+
+        .message.bot-message {
+            align-self: flex-start;
+        }
+
+        .avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 0.9rem;
+        }
+
+        .user-avatar {
+            background: var(--text-main);
+            color: white;
+            font-weight: 600;
+        }
+
+        .bot-avatar {
+            background: linear-gradient(135deg, #34d399, #10b981);
+            color: white;
+        }
+
+        .message-content {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 1rem 1.25rem;
+            border-radius: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+            line-height: 1.6;
+            color: var(--text-main);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        }
+
+        .user-message .message-content {
+            background: rgba(229, 231, 235, 0.5); /* light gray */
+            border-bottom-right-radius: 0.25rem;
+        }
+
+        .bot-message .message-content {
+            border-bottom-left-radius: 0.25rem;
+        }
+
+        /* Typing */
+        .typing-indicator {
+            display: flex;
+            gap: 4px;
+            padding: 0.2rem;
+        }
+        .dot {
+            width: 6px;
+            height: 6px;
+            background: var(--green-primary);
+            border-radius: 50%;
+            animation: typing 1.4s infinite ease-in-out both;
+        }
+        .dot:nth-child(1) { animation-delay: -0.32s; }
+        .dot:nth-child(2) { animation-delay: -0.16s; }
+        @keyframes typing {
+            0%, 80%, 100% { transform: scale(0); opacity: 0.5; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="app-window">
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <div class="sidebar-logo">C</div>
+
+        <div class="side-icons">
+            <button class="side-icon active"><i class="fas fa-sparkles"></i></button>
+            <button class="side-icon"><i class="far fa-comment-dots"></i></button>
+            <button class="side-icon"><i class="fas fa-cog"></i></button>
+        </div>
+
+        <button class="side-icon side-bottom"><i class="fas fa-arrow-right-from-bracket" style="transform: scaleX(-1);"></i></button>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Faint background 3D grid -->
+        <div class="bg-grid" id="bgGrid"></div>
+
+        <div class="top-right-actions">
+            <button class="btn-wallet"><i class="fas fa-plus"></i> Connect Wallet</button>
+        </div>
+
+        <!-- Pre-chat layout elements -->
+        <h1 class="hero-text" id="heroText">
+            AI Powers <span class="highlight">GreenSiri Chat</span> And<br>
+            <span class="highlight">Voice Access</span>
+        </h1>
+
+        <div class="orb-wrapper" id="orbWrapper">
+            <div class="orb" id="botOrb">
+                <div class="orb-core"></div>
+                <i class="fas fa-microphone"></i>
+            </div>
+            <div class="orb-reflection"></div>
+        </div>
+
+        <div class="prompt-pills" id="promptPills">
+            <button class="pill"><i class="fas fa-chart-line pill-icon"></i> Market Update</button>
+            <button class="pill"><i class="fas fa-arrow-trend-up pill-icon"></i> Top Gainers</button>
+            <button class="pill"><i class="fas fa-wallet pill-icon"></i> My Portfolio</button>
+            <button class="pill"><i class="fas fa-fire pill-icon"></i> Trending Tokens</button>
+            <button class="pill more-btn"><i class="fas fa-ellipsis-h"></i></button>
+        </div>
+
+        <!-- Chat Area (Hidden initially) -->
+        <div class="chat-history" id="chatHistory">
+            <!-- Chat messages go here -->
+        </div>
+
+        <!-- Input Box -->
+        <div class="input-container">
+            <div class="input-glow-wrapper">
+                <div class="input-box">
+                    <textarea id="chatInput" placeholder="Ask me anything..." oninput="autoResize(this)"></textarea>
+
+                    <div class="input-actions">
+                        <div class="actions-group">
+                            <button class="action-pill"><i class="fas fa-paperclip"></i> Attach</button>
+                            <button class="action-pill"><i class="fas fa-atom"></i> Deep Think</button>
+                        </div>
+                        <div class="actions-group">
+                            <button class="action-pill btn-voice" id="voiceBtn"><i class="fas fa-microphone-lines"></i> Voice</button>
+                            <button class="btn-send" id="sendBtn"><i class="fas fa-paper-plane" style="margin-right: 4px;"></i> Send</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<script>
+    // DOM Elements
+    const chatInput = document.getElementById('chatInput');
+    const sendBtn = document.getElementById('sendBtn');
+    const voiceBtn = document.getElementById('voiceBtn');
+    const chatHistory = document.getElementById('chatHistory');
+    const heroText = document.getElementById('heroText');
+    const promptPills = document.getElementById('promptPills');
+    const bgGrid = document.getElementById('bgGrid');
+    const orbWrapper = document.getElementById('orbWrapper');
+    const botOrb = document.getElementById('botOrb');
+
+    // Auto-resize textarea
+    function autoResize(textarea) {
+        textarea.style.height = 'auto';
+        textarea.style.height = textarea.scrollHeight + 'px';
+
+        // Toggle send button based on input
+        if (textarea.value.trim().length > 0) {
+            voiceBtn.style.display = 'none';
+            sendBtn.style.display = 'block';
+        } else {
+            voiceBtn.style.display = 'flex';
+            sendBtn.style.display = 'none';
+            textarea.style.height = 'auto'; // Reset if empty
+        }
+    }
+
+    // Voice button interaction
+    let isRecording = false;
+    voiceBtn.addEventListener('click', () => {
+        isRecording = !isRecording;
+        if (isRecording) {
+            voiceBtn.classList.add('listening');
+            chatInput.placeholder = "Listening to your voice...";
+            botOrb.classList.add('thinking'); // React to voice
+
+            // If first time, shift layout
+            shiftToChatMode();
+        } else {
+            voiceBtn.classList.remove('listening');
+            chatInput.placeholder = "Ask me anything...";
+            botOrb.classList.remove('thinking');
+
+            // Simulate transcribing voice
+            chatInput.value = "hi";
+            autoResize(chatInput);
+        }
+    });
+
+    // Handle Send
+    const handleSend = () => {
+        const text = chatInput.value.trim();
+        if (!text) return;
+
+        shiftToChatMode();
+
+        // Append User Message
+        appendUserMessage(text);
+
+        // Clear Input
+        chatInput.value = '';
+        autoResize(chatInput);
+
+        // Simulate AI Processing
+        simulateBotResponse(text);
+    };
+
+    sendBtn.addEventListener('click', handleSend);
+    chatInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            handleSend();
+        }
+    });
+
+    // Pill clicks
+    document.querySelectorAll('.prompt-pills .pill').forEach(pill => {
+        if(pill.classList.contains('more-btn')) return;
+        pill.addEventListener('click', () => {
+            chatInput.value = pill.innerText.trim();
+            autoResize(chatInput);
+            handleSend();
+        });
+    });
+
+    function shiftToChatMode() {
+        if (!heroText.classList.contains('hidden')) {
+            heroText.classList.add('hidden');
+            promptPills.classList.add('hidden');
+            bgGrid.style.opacity = '0';
+            orbWrapper.classList.add('chat-mode');
+            chatHistory.style.display = 'flex';
+        }
+    }
+
+    function appendUserMessage(text) {
+        const msgDiv = document.createElement('div');
+        msgDiv.className = 'message user-message';
+        msgDiv.innerHTML = `
+            <div class="avatar user-avatar">U</div>
+            <div class="message-content">${escapeHTML(text)}</div>
+        `;
+        chatHistory.appendChild(msgDiv);
+        scrollToBottom();
+    }
+
+    function appendBotMessage(contentHtml, delay = 0) {
+        const msgDiv = document.createElement('div');
+        msgDiv.className = 'message bot-message';
+
+        msgDiv.innerHTML = `
+            <div class="avatar bot-avatar"><i class="fas fa-leaf"></i></div>
+            <div class="message-content">
+                <div class="typing-indicator" id="typing-${Date.now()}">
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                </div>
+                <div class="actual-content" style="display:none;"></div>
+            </div>
+        `;
+        chatHistory.appendChild(msgDiv);
+        scrollToBottom();
+
+        botOrb.classList.add('thinking');
+
+        setTimeout(() => {
+            const typing = msgDiv.querySelector('.typing-indicator');
+            const actual = msgDiv.querySelector('.actual-content');
+
+            typing.style.display = 'none';
+            actual.style.display = 'block';
+
+            botOrb.classList.remove('thinking');
+
+            actual.innerHTML = contentHtml;
+            actual.style.opacity = '0';
+            actual.style.transition = 'opacity 0.5s ease-in-out';
+
+            setTimeout(() => {
+                actual.style.opacity = '1';
+                scrollToBottom();
+            }, 50);
+
+        }, delay);
+    }
+
+    function simulateBotResponse(userText) {
+        const lowerText = userText.toLowerCase();
+        let responseHtml = "";
+        let delay = 1200 + Math.random() * 800;
+
+        if (lowerText === 'hi' || lowerText === 'hello' || lowerText === 'hey') {
+            responseHtml = `
+                <p>Hi, this is <strong>GreenSiri</strong>.</p>
+                <p style="margin-top:0.5rem; margin-bottom: 0.5rem;">I suggest some GreenSiri 3 websites you can visit:</p>
+                <ul style="list-style-position: inside; color: #059669; font-weight: 500;">
+                    <li><a href="#" style="color: inherit; text-decoration: none;">GreenSiri Finance</a></li>
+                    <li><a href="#" style="color: inherit; text-decoration: none;">GreenSiri Portfolio Analytics</a></li>
+                    <li><a href="#" style="color: inherit; text-decoration: none;">GreenSiri Market Trends</a></li>
+                </ul>
+            `;
+        } else {
+            responseHtml = `<p>I am analyzing your query about "${escapeHTML(userText)}". Once my API is attached, I will provide real-time blockchain and market data powered by GreenSiri infrastructure.</p>`;
+        }
+
+        appendBotMessage(responseHtml, delay);
+    }
+
+    function scrollToBottom() {
+        chatHistory.scrollTo({
+            top: chatHistory.scrollHeight,
+            behavior: 'smooth'
+        });
+    }
+
+    function escapeHTML(str) {
+        return str.replace(/[&<>'"]/g,
+            tag => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                "'": '&#39;',
+                '"': '&quot;'
+            }[tag] || tag)
+        );
+    }
+</script>
+</body>
+</html>
